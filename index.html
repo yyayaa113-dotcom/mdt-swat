@@ -1,1 +1,192 @@
 
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SWAT | نظام الموظفين</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Tahoma,Arial;
+ background:#101214;
+ color:white;
+}
+header{
+ background:#191d20;
+ padding:22px;
+ text-align:center;
+ border-bottom:3px solid #b51f2b;
+}
+header h1{margin:0;color:#d52c38;letter-spacing:4px}
+header p{color:#aaa}
+.container{max-width:1000px;margin:30px auto;padding:15px}
+.card{
+ background:#1b2024;
+ border:1px solid #343a40;
+ border-radius:12px;
+ padding:20px;
+ margin-bottom:20px;
+}
+h2{color:#e23b46;margin-top:0}
+input{
+ width:100%;
+ padding:13px;
+ margin:8px 0;
+ border-radius:7px;
+ border:1px solid #444;
+ background:#101416;
+ color:white;
+}
+button{
+ padding:12px 18px;
+ background:#b51f2b;
+ color:white;
+ border:0;
+ border-radius:7px;
+ cursor:pointer;
+ margin-top:8px;
+}
+button:hover{background:#e02b38}
+table{width:100%;border-collapse:collapse}
+th,td{padding:12px;text-align:center;border-bottom:1px solid #343a40}
+th{color:#e34a53}
+.result{color:#67d69a;margin-top:12px}
+.delete{background:#555}
+@media(max-width:600px){
+ th,td{padding:7px;font-size:12px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>SWAT</h1>
+<p>نظام إدارة وتسجيل أكواد الموظفين</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>تسجيل موظف جديد</h2>
+<input id="name" placeholder="اسم الموظف">
+<input id="rank" placeholder="رتبة الموظف">
+<input id="number" placeholder="الرقم الوظيفي">
+<input id="code" placeholder="الكود مثال C1">
+<button onclick="addEmployee()">تسجيل الموظف</button>
+<div id="message"></div>
+</div>
+
+<div class="card">
+<h2>البحث عن موظف بالكود</h2>
+<input id="search" placeholder="اكتب الكود مثل C1">
+<button onclick="searchEmployee()">بحث</button>
+<div id="result"></div>
+</div>
+
+<div class="card">
+<h2>قائمة الموظفين</h2>
+<table>
+<thead>
+<tr>
+<th>الاسم</th>
+<th>الرتبة</th>
+<th>الرقم</th>
+<th>الكود</th>
+<th>الإجراء</th>
+</tr>
+</thead>
+<tbody id="employees"></tbody>
+</table>
+</div>
+
+</div>
+
+<script>
+let staff = JSON.parse(localStorage.getItem("swatStaff")) || [];
+
+function save(){
+ localStorage.setItem("swatStaff",JSON.stringify(staff));
+ showEmployees();
+}
+
+function addEmployee(){
+ let name=document.getElementById("name").value.trim();
+ let rank=document.getElementById("rank").value.trim();
+ let number=document.getElementById("number").value.trim();
+ let code=document.getElementById("code").value.trim().toUpperCase();
+
+ if(!name || !rank || !number || !code){
+  alert("يرجى تعبئة جميع البيانات");
+  return;
+ }
+
+ if(staff.some(x=>x.code===code)){
+  alert("هذا الكود مسجل مسبقاً!");
+  return;
+ }
+
+ staff.push({name,rank,number,code});
+ save();
+
+ document.getElementById("name").value="";
+ document.getElementById("rank").value="";
+ document.getElementById("number").value="";
+ document.getElementById("code").value="";
+ document.getElementById("message").innerHTML=
+ '<p class="result">تم تسجيل الموظف بنجاح</p>';
+}
+
+function showEmployees(){
+ let html="";
+ staff.forEach((x,i)=>{
+ html+=`<tr>
+ <td>${escapeHTML(x.name)}</td>
+ <td>${escapeHTML(x.rank)}</td>
+ <td>${escapeHTML(x.number)}</td>
+ <td>${escapeHTML(x.code)}</td>
+ <td><button class="delete" onclick="deleteEmployee(${i})">حذف</button></td>
+ </tr>`;
+ });
+ document.getElementById("employees").innerHTML=html;
+}
+
+function searchEmployee(){
+ let code=document.getElementById("search").value.trim().toUpperCase();
+ let employee=staff.find(x=>x.code===code);
+ let result=document.getElementById("result");
+
+ if(employee){
+ result.innerHTML=`
+ <div class="card">
+ <h2>تم العثور على الموظف</h2>
+ الاسم: ${escapeHTML(employee.name)}<br><br>
+ الرتبة: ${escapeHTML(employee.rank)}<br><br>
+ الرقم الوظيفي: ${escapeHTML(employee.number)}<br><br>
+ الكود: ${escapeHTML(employee.code)}
+ </div>`;
+ }else{
+ result.innerHTML='<p style="color:#ff5964">لم يتم العثور على موظف بهذا الكود</p>';
+ }
+}
+
+function deleteEmployee(i){
+ if(confirm("هل تريد حذف الموظف؟")){
+ staff.splice(i,1);
+ save();
+ }
+}
+
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,c=>({
+ '&':'&amp;','<':'&lt;','>':'&gt;',
+ '"':'&quot;',"'":'&#39;'
+ })[c]);
+}
+
+showEmployees();
+</script>
+</body>
+</html>
+
