@@ -3,382 +3,239 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MDT SYSTEM</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MDT COMMAND CENTER</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#101317;color:#eee;font-family:Tahoma,Arial}
-header{background:#191e24;padding:22px;text-align:center;border-bottom:2px solid #b52e3b}
-header h1{color:#e04450;letter-spacing:3px;margin:0}
-header p{color:#999;font-size:12px}
-main{max-width:900px;margin:25px auto;padding:15px}
-.card{background:#1c2229;border:1px solid #353d46;border-radius:12px;padding:20px;margin-bottom:16px}
-h2{color:#e04450;margin-top:0}
-h3{color:#eee}
-input,select{width:100%;padding:13px;margin:7px 0;background:#10151a;color:white;border:1px solid #414b55;border-radius:7px}
-button{background:#b52e3b;color:white;border:0;padding:12px 16px;border-radius:7px;cursor:pointer;margin:5px}
-button:hover{background:#df3948}
-.secondary{background:#39434d}
-.danger{background:#8c252d}
-.sectors{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.sector{background:#242c35;border:1px solid #414b55;padding:24px 8px;text-align:center;border-radius:10px;cursor:pointer}
-.sector:hover{border-color:#e04450}
-.sector strong{display:block;margin-top:12px}
-.small{font-size:12px;color:#999}
-.hidden{display:none}
-table{width:100%;border-collapse:collapse;margin-top:12px}
-th,td{padding:11px;border-bottom:1px solid #39434d;text-align:center;font-size:13px}
-th{color:#ef6870}
-.status{color:#e7b75a}
-.ok{color:#5ed69b}
-.row{display:flex;gap:8px;flex-wrap:wrap}
-.row button{flex:1}
-@media(max-width:600px){
- .sectors{grid-template-columns:1fr}
- th,td{padding:7px;font-size:11px}
-}
+body{margin:0;background:#090d12;color:#fff;font-family:Tahoma,Arial}
+header{padding:25px;text-align:center;background:#121923;border-bottom:2px solid #bc303d}
+header h1{color:#e44b57;letter-spacing:3px;margin:0;font-size:30px}
+header p{color:#8995a4;font-size:12px}
+main{max-width:850px;margin:35px auto;padding:15px}
+.card{background:#151e29;border:1px solid #2b3949;border-radius:14px;padding:23px;margin-bottom:18px}
+h2{color:#ef5963;margin-top:0}
+h3{font-size:16px}
+input,select{width:100%;padding:14px;margin:8px 0;background:#090f17;color:white;border:1px solid #36465a;border-radius:8px}
+button{border:0;background:#bc303d;color:white;padding:12px 18px;border-radius:8px;cursor:pointer;margin:5px}
+button:hover{background:#e34a56}
+.back{background:#394b60}
+.sectors{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.sector{background:#202c3a;border:1px solid #3a4a5c;padding:25px 10px;border-radius:12px;text-align:center;cursor:pointer}
+.sector:hover{border-color:#ec4553;transform:translateY(-3px)}
+.sector .symbol{font-size:35px}
+.sector b{display:block;margin-top:12px}
+.hidden{display:none!important}
+small{color:#91a0b1}
+.stat{display:inline-block;padding:12px;background:#202c3a;border-radius:8px;margin:5px}
+.employee{background:#202b38;padding:16px;border-radius:10px;margin:12px 0;border:1px solid #35465a}
+.employee button{font-size:12px}
+.green{color:#65df9b}
+.yellow{color:#f4c45e}
+.red{background:#702a33}
+footer{text-align:center;color:#586574;font-size:11px;padding:20px}
+@media(max-width:600px){.sectors{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-
 <header>
-<h1>MDT SYSTEM</h1>
-<p>MULTI SECTOR MANAGEMENT SYSTEM</p>
+<h1>MDT COMMAND CENTER</h1>
+<p>UNIFIED SECTOR MANAGEMENT SYSTEM</p>
 </header>
 
 <main>
-
-<!-- اختيار القطاع -->
 <section id="home" class="card">
-<h2>اختر القطاع</h2>
-<p class="small">حدد القطاع الذي تنتمي إليه للمتابعة</p>
+<h2>بوابة القطاعات</h2>
+<p><small>اختر القطاع للدخول إلى نظامه الخاص</small></p>
 <div class="sectors">
-<div class="sector" onclick="choose('swat')">
-<span>🛡️</span><strong>قطاع السوات</strong>
+<div class="sector" onclick="selectSector('swat')">
+<div class="symbol">🛡️</div><b>قطاع السوات</b><small>SWAT</small>
 </div>
-<div class="sector" onclick="choose('border')">
-<span>🚧</span><strong>قطاع أمن الحدود</strong>
+<div class="sector" onclick="selectSector('border')">
+<div class="symbol">🚧</div><b>أمن الحدود</b><small>BORDER SECURITY</small>
 </div>
-<div class="sector" onclick="choose('police')">
-<span>👮</span><strong>قطاع الشرطة</strong>
+<div class="sector" onclick="selectSector('police')">
+<div class="symbol">👮</div><b>قطاع الشرطة</b><small>POLICE</small>
 </div>
 </div>
 </section>
 
-<!-- الدخول -->
-<section id="auth" class="card hidden">
-<h2 id="sectorTitle">تسجيل الدخول</h2>
-<button class="secondary" onclick="goHome()">رجوع للقطاعات</button>
-
-<h3>دخول الموظفين</h3>
-<input id="loginUser" placeholder="اسم المستخدم">
-<input id="loginPass" type="password" placeholder="كلمة المرور">
-<button onclick="employeeLogin()">دخول الحساب</button>
-
-<hr style="border-color:#39434d;margin:22px 0">
-
-<h3>إنشاء حساب موظف جديد</h3>
-<input id="newName" placeholder="الاسم الكامل">
-<input id="newUser" placeholder="اسم المستخدم">
-<input id="newPass" type="password" placeholder="إنشاء كلمة مرور">
-<button onclick="register()">إنشاء الحساب</button>
-<p class="small">الحساب الجديد يحتاج موافقة مسؤول القطاع وتحديد الرتبة والوحدة.</p>
-
-<hr style="border-color:#39434d;margin:22px 0">
-
+<section id="login" class="card hidden">
+<h2 id="sectorName"></h2>
+<button class="back" onclick="backHome()">العودة للقطاعات</button>
+<h3>تسجيل دخول الموظف</h3>
+<input id="username" placeholder="اسم المستخدم">
+<input id="password" type="password" placeholder="كلمة المرور">
+<button onclick="employeeLogin()">دخول</button>
+<hr>
+<h3>إنشاء حساب جديد</h3>
+<input id="regName" placeholder="الاسم الكامل">
+<input id="regUser" placeholder="اسم المستخدم">
+<input id="regPass" type="password" placeholder="كلمة المرور">
+<button onclick="register()">إنشاء حساب</button>
+<hr>
 <h3>دخول مسؤول القطاع</h3>
-<input id="adminPass" type="password" placeholder="كلمة مرور المسؤول">
-<button onclick="adminLogin()">دخول المسؤول</button>
+<input id="adminPassword" type="password" placeholder="رمز المسؤول">
+<button onclick="adminLogin()">دخول الإدارة</button>
 </section>
 
-<!-- لوحة الموظف -->
-<section id="employeePanel" class="card hidden">
-<h2>ملف الموظف</h2>
-<div id="employeeInfo"></div>
+<section id="employeePage" class="card hidden">
+<h2>لوحة الموظف</h2>
+<div id="myInfo"></div>
 <button onclick="logout()">تسجيل خروج</button>
 </section>
 
-<!-- لوحة المسؤول -->
-<section id="adminPanel" class="hidden">
+<section id="adminPage" class="hidden">
 <div class="card">
-<h2 id="adminTitle">لوحة تحكم القطاع</h2>
-<p>إدارة الموظفين والحسابات والرتب والوحدات.</p>
-<div id="stats"></div>
+<h2 id="adminHeading">لوحة الإدارة</h2>
+<div id="statistics"></div>
 <button onclick="logout()">تسجيل خروج</button>
 </div>
-
 <div class="card">
-<h2>إضافة موظف بواسطة المسؤول</h2>
-<input id="adminName" placeholder="اسم الموظف">
-<input id="adminUser" placeholder="اسم المستخدم">
-<input id="adminEmployeePass" type="password" placeholder="كلمة مرور الموظف">
-<input id="adminRank" placeholder="الرتبة">
-<input id="adminUnit" placeholder="الوحدة">
-<button onclick="adminAdd()">إضافة الموظف</button>
+<h2>إضافة موظف</h2>
+<input id="addName" placeholder="اسم الموظف">
+<input id="addUser" placeholder="اسم المستخدم">
+<input id="addPass" type="password" placeholder="كلمة مرور الموظف">
+<input id="addRank" placeholder="الرتبة">
+<input id="addUnit" placeholder="الوحدة العسكرية">
+<button onclick="addEmployee()">إضافة الموظف</button>
 </div>
-
 <div class="card">
-<h2>طلبات التسجيل والموظفون</h2>
-<div id="staffList"></div>
+<h2>إدارة الموظفين</h2>
+<div id="employees"></div>
 </div>
 </section>
-
 </main>
+<footer>MDT COMMAND CENTER © 2026</footer>
 
 <script>
 const sectors={
- swat:{name:"قطاع السوات",password:"s0"},
- border:{name:"قطاع أمن الحدود",password:"شمر0"},
- police:{name:"قطاع الشرطة",password:"ش1"}
+swat:{name:"قطاع السوات",admin:"s0"},
+border:{name:"قطاع أمن الحدود",admin:"شمر0"},
+police:{name:"قطاع الشرطة",admin:"ش1"}
 };
+let sector=null;
 
-let currentSector=null;
-let currentUser=null;
-let isAdmin=false;
-
-function getStaff(){
- return JSON.parse(localStorage.getItem("mdt_"+currentSector)||"[]");
+function database(){
+try{return JSON.parse(localStorage.getItem("MDT_V2_"+sector)||"[]")}
+catch(e){return []}
 }
-
-function saveStaff(data){
- localStorage.setItem("mdt_"+currentSector,JSON.stringify(data));
+function save(data){
+localStorage.setItem("MDT_V2_"+sector,JSON.stringify(data));
 }
-
-function choose(sector){
- currentSector=sector;
- document.getElementById("home").classList.add("hidden");
- document.getElementById("auth").classList.remove("hidden");
- document.getElementById("sectorTitle").textContent=sectors[sector].name;
+function show(id){
+["home","login","employeePage","adminPage"].forEach(x=>
+document.getElementById(x).classList.add("hidden"));
+document.getElementById(id).classList.remove("hidden");
 }
-
-function goHome(){
- document.querySelectorAll("main>section").forEach(x=>x.classList.add("hidden"));
- document.getElementById("adminPanel").classList.add("hidden");
- document.getElementById("home").classList.remove("hidden");
- currentSector=null;
+function selectSector(s){
+sector=s;
+document.getElementById("sectorName").textContent=sectors[s].name;
+show("login");
 }
+function backHome(){sector=null;show("home")}
 
 function register(){
- const name=document.getElementById("newName").value.trim();
- const username=document.getElementById("newUser").value.trim();
- const password=document.getElementById("newPass").value;
-
- if(!name||!username||!password){
-  alert("أكمل جميع البيانات");
-  return;
- }
- if(password.length<6){
-  alert("كلمة المرور يجب أن تكون 6 أحرف على الأقل");
-  return;
- }
-
- let staff=getStaff();
- if(staff.some(x=>x.username.toLowerCase()===username.toLowerCase())){
-  alert("اسم المستخدم موجود مسبقاً");
-  return;
- }
-
- staff.push({
-  id:Date.now(),
-  name,username,password,
-  rank:"غير محدد",
-  unit:"غير محدد",
-  approved:false
- });
-
- saveStaff(staff);
- alert("تم إنشاء الحساب. انتظر موافقة مسؤول القطاع.");
- ["newName","newUser","newPass"].forEach(id=>document.getElementById(id).value="");
+let name=regName.value.trim(),user=regUser.value.trim(),pass=regPass.value;
+if(!name||!user||!pass)return alert("أكمل جميع البيانات");
+if(pass.length<6)return alert("كلمة المرور يجب أن تكون 6 أحرف على الأقل");
+let db=database();
+if(db.some(x=>x.user.toLowerCase()===user.toLowerCase()))
+return alert("اسم المستخدم مستخدم مسبقاً");
+db.push({id:Date.now(),name,user,pass,rank:"غير محدد",unit:"غير محدد",approved:false});
+save(db);
+regName.value=regUser.value=regPass.value="";
+alert("تم إنشاء الحساب. انتظر موافقة المسؤول.");
 }
 
 function employeeLogin(){
- const username=document.getElementById("loginUser").value.trim();
- const password=document.getElementById("loginPass").value;
- const staff=getStaff();
-
- const person=staff.find(x=>
-  x.username.toLowerCase()===username.toLowerCase() &&
-  x.password===password
- );
-
- if(!person){
-  alert("بيانات الدخول غير صحيحة");
-  return;
- }
-
- if(!person.approved){
-  alert("حسابك بانتظار موافقة مسؤول القطاع");
-  return;
- }
-
- currentUser=person;
- document.getElementById("auth").classList.add("hidden");
- document.getElementById("employeePanel").classList.remove("hidden");
-
- document.getElementById("employeeInfo").innerHTML="";
- const info=document.getElementById("employeeInfo");
-
- [
-  ["الاسم",person.name],
-  ["القطاع",sectors[currentSector].name],
-  ["الرتبة",person.rank],
-  ["الوحدة",person.unit],
-  ["اسم المستخدم",person.username]
- ].forEach(([label,value])=>{
-  const p=document.createElement("p");
-  p.textContent=label+": "+value;
-  info.appendChild(p);
- });
+let user=username.value.trim(),pass=password.value;
+let p=database().find(x=>x.user.toLowerCase()===user.toLowerCase()&&x.pass===pass);
+if(!p)return alert("بيانات الدخول غير صحيحة");
+if(!p.approved)return alert("حسابك ينتظر موافقة المسؤول");
+show("employeePage");
+myInfo.innerHTML="";
+[["الاسم",p.name],["القطاع",sectors[sector].name],["الرتبة",p.rank],["الوحدة",p.unit],["المستخدم",p.user]].forEach(([k,v])=>{
+let line=document.createElement("p");
+line.textContent=k+": "+v;
+myInfo.appendChild(line);
+});
 }
 
 function adminLogin(){
- const pass=document.getElementById("adminPass").value;
- if(pass!==sectors[currentSector].password){
-  alert("كلمة مرور المسؤول غير صحيحة");
-  return;
- }
- isAdmin=true;
- document.getElementById("auth").classList.add("hidden");
- document.getElementById("adminPanel").classList.remove("hidden");
- document.getElementById("adminTitle").textContent="إدارة "+sectors[currentSector].name;
- renderAdmin();
+if(adminPassword.value!==sectors[sector].admin)
+return alert("رمز المسؤول غير صحيح");
+show("adminPage");
+adminHeading.textContent="إدارة "+sectors[sector].name;
+render();
 }
 
-function adminAdd(){
- const name=document.getElementById("adminName").value.trim();
- const username=document.getElementById("adminUser").value.trim();
- const password=document.getElementById("adminEmployeePass").value;
- const rank=document.getElementById("adminRank").value.trim();
- const unit=document.getElementById("adminUnit").value.trim();
-
- if(!name||!username||!password||!rank||!unit){
-  alert("أكمل جميع البيانات");
-  return;
- }
- if(password.length<6){
-  alert("كلمة المرور يجب أن تكون 6 أحرف على الأقل");
-  return;
- }
-
- let staff=getStaff();
- if(staff.some(x=>x.username.toLowerCase()===username.toLowerCase())){
-  alert("اسم المستخدم موجود");
-  return;
- }
-
- staff.push({
-  id:Date.now(),name,username,password,rank,unit,approved:true
- });
- saveStaff(staff);
-
- ["adminName","adminUser","adminEmployeePass","adminRank","adminUnit"]
- .forEach(id=>document.getElementById(id).value="");
-
- renderAdmin();
- alert("تمت إضافة الموظف");
+function addEmployee(){
+let name=addName.value.trim(),user=addUser.value.trim(),
+pass=addPass.value,rank=addRank.value.trim(),unit=addUnit.value.trim();
+if(!name||!user||!pass||!rank||!unit)return alert("أكمل البيانات");
+if(pass.length<6)return alert("كلمة المرور قصيرة");
+let db=database();
+if(db.some(x=>x.user.toLowerCase()===user.toLowerCase()))
+return alert("اسم المستخدم موجود");
+db.push({id:Date.now(),name,user,pass,rank,unit,approved:true});
+save(db);
+["addName","addUser","addPass","addRank","addUnit"].forEach(x=>document.getElementById(x).value="");
+render();
+alert("تم إضافة الموظف بنجاح");
 }
 
-function renderAdmin(){
- const staff=getStaff();
- const pending=staff.filter(x=>!x.approved).length;
- document.getElementById("stats").textContent=
- "إجمالي الموظفين: "+staff.length+" | طلبات الانتظار: "+pending;
-
- const list=document.getElementById("staffList");
- list.innerHTML="";
-
- if(staff.length===0){
-  list.textContent="لا يوجد موظفون حالياً";
-  return;
- }
-
- staff.forEach(person=>{
-  const box=document.createElement("div");
-  box.className="card";
-
-  const title=document.createElement("h3");
-  title.textContent=person.name;
-  box.appendChild(title);
-
-  const details=document.createElement("p");
-  details.textContent=
-   "المستخدم: "+person.username+
-   " | الرتبة: "+person.rank+
-   " | الوحدة: "+person.unit;
-  box.appendChild(details);
-
-  const status=document.createElement("p");
-  status.className=person.approved?"ok":"status";
-  status.textContent=person.approved?"معتمد":"بانتظار الموافقة";
-  box.appendChild(status);
-
-  const actions=document.createElement("div");
-  actions.className="row";
-
-  function action(label,fn,cls){
-   const b=document.createElement("button");
-   b.textContent=label;
-   b.className=cls||"";
-   b.onclick=fn;
-   actions.appendChild(b);
-  }
-
-  action(person.approved?"إلغاء الاعتماد":"قبول الموظف",
-   ()=>updatePerson(person.id,p=>p.approved=!p.approved));
-
-  action("تعديل الرتبة",()=>{
-   const value=prompt("اكتب الرتبة الجديدة",person.rank);
-   if(value!==null&&value.trim())
-    updatePerson(person.id,p=>p.rank=value.trim());
-  },"secondary");
-
-  action("تعديل الوحدة",()=>{
-   const value=prompt("اكتب الوحدة الجديدة",person.unit);
-   if(value!==null&&value.trim())
-    updatePerson(person.id,p=>p.unit=value.trim());
-  },"secondary");
-
-  action("تغيير كلمة المرور",()=>{
-   const value=prompt("اكتب كلمة المرور الجديدة (6 أحرف على الأقل)");
-   if(value!==null){
-    if(value.length<6){alert("كلمة المرور قصيرة");return;}
-    updatePerson(person.id,p=>p.password=value);
-   }
-  },"secondary");
-
-  action("حذف الموظف",()=>{
-   if(confirm("هل تريد حذف هذا الموظف؟")){
-    saveStaff(getStaff().filter(x=>x.id!==person.id));
-    renderAdmin();
-   }
-  },"danger");
-
-  box.appendChild(actions);
-  list.appendChild(box);
- });
+function edit(id,key,label){
+let db=database(),p=db.find(x=>x.id===id);
+if(!p)return;
+let value=prompt("أدخل "+label,p[key]);
+if(value===null||!value.trim())return;
+if(key==="pass"&&value.length<6)return alert("كلمة المرور قصيرة");
+p[key]=value.trim();save(db);render();
 }
-
-function updatePerson(id,callback){
- let staff=getStaff();
- let person=staff.find(x=>x.id===id);
- if(person){
-  callback(person);
-  saveStaff(staff);
-  renderAdmin();
- }
+function remove(id){
+if(!confirm("تأكيد حذف الموظف؟"))return;
+save(database().filter(x=>x.id!==id));render();
 }
-
+function approve(id){
+let db=database(),p=db.find(x=>x.id===id);
+if(p){p.approved=!p.approved;save(db);render()}
+}
+function render(){
+let db=database();
+statistics.innerHTML="";
+let a=document.createElement("span");
+a.className="stat";a.textContent="الموظفون: "+db.length;
+let b=document.createElement("span");
+b.className="stat";b.textContent="طلبات الانتظار: "+db.filter(x=>!x.approved).length;
+statistics.append(a,b);
+employees.innerHTML="";
+db.forEach(p=>{
+let div=document.createElement("div");
+div.className="employee";
+let h=document.createElement("h3");h.textContent=p.name;div.append(h);
+let info=document.createElement("p");
+info.textContent="المستخدم: "+p.user+" | الرتبة: "+p.rank+" | الوحدة: "+p.unit;
+div.append(info);
+let status=document.createElement("p");
+status.className=p.approved?"green":"yellow";
+status.textContent=p.approved?"معتمد":"بانتظار الموافقة";
+div.append(status);
+function btn(label,fn,cls=""){
+let b=document.createElement("button");b.textContent=label;b.className=cls;b.onclick=fn;div.append(b);
+}
+btn(p.approved?"إلغاء الاعتماد":"اعتماد",()=>approve(p.id));
+btn("تغيير الرتبة",()=>edit(p.id,"rank","الرتبة"),"back");
+btn("تغيير الوحدة",()=>edit(p.id,"unit","الوحدة"),"back");
+btn("تغيير كلمة المرور",()=>edit(p.id,"pass","كلمة المرور"),"back");
+btn("حذف",()=>remove(p.id),"red");
+employees.append(div);
+});
+}
 function logout(){
- currentUser=null;
- isAdmin=false;
- document.querySelectorAll("main>section").forEach(x=>x.classList.add("hidden"));
- document.getElementById("adminPanel").classList.add("hidden");
- if(currentSector){
-  document.getElementById("auth").classList.remove("hidden");
- }else{
-  goHome();
- }
+adminPassword.value=password.value=username.value="";
+show("login");
 }
+show("home");
 </script>
 </body>
 </html>
