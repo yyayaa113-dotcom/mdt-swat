@@ -2,260 +2,327 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MDT S2 | Command System</title>
-<link href="https://fonts.googleapis.com/css2?family=Changa:wght@400;500;600;700;800&family=Orbitron:wght@500;700;800&display=swap" rel="stylesheet">
-<style>
-:root{
- --bg:#080a0e;--panel:#10141b;--panel2:#151b24;
- --gold:#d5ad62;--gold2:#f4d99a;--text:#f4f1e9;
- --muted:#89919e;--green:#39d99a;--red:#f06464;
- --line:rgba(213,173,98,.19);
-}
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 50% -20%,#30302a 0%,#10131a 42%,#07090d 100%);color:var(--text);font-family:Changa,sans-serif;min-height:100vh}
-button,input,select{font:inherit}
-button{cursor:pointer}
-button:active{transform:scale(.95)}
-button,.card,.nav button{transition:.25s ease}
-button:hover{filter:brightness(1.16)}
-.hidden{display:none!important}
-.top{height:75px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 5%;background:#090c11d9;backdrop-filter:blur(15px);position:sticky;top:0;z-index:10}
-.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:1px}
-.logo{width:43px;height:43px;border:1px solid var(--gold);border-radius:13px;display:grid;place-items:center;color:var(--gold2);font-family:Orbitron;font-size:17px;box-shadow:0 0 20px #d5ad6225}
-.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px;font-family:Orbitron}
-.status{color:var(--green);font-size:12px}
-.wrap{max-width:1250px;margin:auto;padding:35px 22px}
-.hero{text-align:center;padding:35px 0 28px}
-.eyebrow{color:var(--gold);letter-spacing:4px;font:11px Orbitron}
-h1{font-size:clamp(30px,5vw,52px);margin:12px 0 3px;line-height:1.4}
-.gold{color:var(--gold2)}
-.sub{color:var(--muted);font-size:14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:17px}
-.card{background:linear-gradient(145deg,#171d26,#0e1218);border:1px solid var(--line);border-radius:18px;padding:22px;position:relative;overflow:hidden}
-.card:before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent,rgba(213,173,98,.045),transparent);pointer-events:none}
-.sector{min-height:190px;text-align:right;cursor:pointer}
-.sector:hover{transform:translateY(-6px);border-color:var(--gold);box-shadow:0 15px 40px #0008,0 0 20px #d5ad6218}
-.sector .symbol{font-size:32px;color:var(--gold)}
-.sector h2{margin:12px 0 0;font-size:21px}
-.sector p{color:var(--muted);font-size:12px}
-.btn{border:1px solid var(--gold);background:linear-gradient(110deg,#a77b37,#e4c47d);color:#17130c;padding:11px 19px;border-radius:10px;font-weight:800;box-shadow:0 5px 20px #d5ad6220}
-.btn.dark{background:#171d26;color:var(--gold2);border-color:var(--line);box-shadow:none}
-.btn.red{background:#421d22;color:#ffb0b0;border-color:#77343c}
-.btn.green{background:#123b30;color:#8ff0c9;border-color:#286b56}
-.btn.small{padding:6px 12px;font-size:12px}
-.loginbox{max-width:440px;margin:20px auto}
-.field{margin:14px 0}
-label{display:block;color:#b8bdc6;font-size:12px;margin-bottom:7px}
-input,select{width:100%;padding:12px 13px;background:#090d13;color:white;border:1px solid #303846;border-radius:10px;outline:none}
-input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px #d5ad6218}
-.loginbox .btn{width:100%;margin-top:12px}
-.layout{display:grid;grid-template-columns:235px 1fr;gap:20px}
-.sidebar{background:#0c1016;border:1px solid var(--line);border-radius:17px;padding:17px;height:max-content;position:sticky;top:92px}
-.side-title{color:var(--gold);font-size:11px;letter-spacing:2px;margin:5px 10px 15px}
-.nav{display:grid;gap:7px}
-.nav button{background:transparent;color:#b4bbc5;text-align:right;padding:12px;border:1px solid transparent;border-radius:10px}
-.nav button:hover,.nav button.active{background:#24251f;border-color:var(--line);color:var(--gold2)}
-.main{min-width:0}
-.pagehead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
-.pagehead h2{margin:0;font-size:25px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin-bottom:18px}
-.stat{background:#111720;border:1px solid var(--line);border-radius:14px;padding:16px}
-.stat small{color:var(--muted)}
-.stat strong{display:block;font:26px Orbitron;color:var(--gold2);margin-top:8px}
-.tablewrap{overflow:auto}
-table{width:100%;border-collapse:collapse;min-width:560px}
-th,td{text-align:right;padding:12px 10px;border-bottom:1px solid #252c36;font-size:13px}
-th{color:var(--gold);font-weight:600}
-.muted{color:var(--muted)}
-.pill{display:inline-block;border-radius:20px;padding:3px 10px;font-size:11px;background:#153a30;color:#7ce4bd}
-.off{background:#402326;color:#ffaaaa}
-.radio-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid #282f39}
-.radio-row h3{margin:0;font-size:16px}
-.radio-row p{margin:3px 0;color:var(--muted);font-size:12px}
-.notice{padding:13px;border:1px solid var(--line);border-radius:12px;color:#c8c1b2;font-size:12px;background:#171810;margin-bottom:15px}
-.actions{display:flex;gap:8px;flex-wrap:wrap}
-.profile{display:flex;align-items:center;gap:14px;margin-bottom:18px}
-.avatar{width:55px;height:55px;border-radius:15px;background:#29251b;color:var(--gold2);display:grid;place-items:center;font-size:23px;border:1px solid var(--line)}
-.toast{position:fixed;bottom:20px;left:20px;background:#1b2524;border:1px solid #397c64;color:#a4f0ce;padding:12px 18px;border-radius:12px;z-index:30;animation:pop .3s ease}
-@keyframes pop{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:760px){.layout{grid-template-columns:1fr}.sidebar{position:static}.nav{grid-template-columns:repeat(2,1fr)}.wrap{padding:20px 13px}.top{padding:0 15px}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090a0c">
+  <meta name="description" content="S2 COMMAND - نظام القيادة والسيطرة وإدارة القطاعات">
+  <title>S2 COMMAND | القيادة والسيطرة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-<header class="top">
- <div class="brand"><div class="logo">S2</div><div>MDT COMMAND <small>TACTICAL OPERATIONS SYSTEM</small></div></div>
- <div class="status">● SYSTEM ONLINE</div>
-</header>
+  <div class="background-grid"></div>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
 
-<main class="wrap">
-<section id="sectorScreen">
- <div class="hero"><div class="eyebrow">SECURE COMMAND ACCESS</div><h1>مركز القيادة <span class="gold">والسيطرة</span></h1><div class="sub">اختر القطاع للدخول إلى نظام العمليات الموحد</div></div>
- <div class="grid">
-  <div class="card sector" onclick="choose('SWAT')"><div class="symbol">◈</div><h2>قوات SWAT</h2><p>SPECIAL WEAPONS AND TACTICS</p><button class="btn small">دخول القطاع ←</button></div>
-  <div class="card sector" onclick="choose('BORDER')"><div class="symbol">⬡</div><h2>أمن الحدود</h2><p>BORDER SECURITY COMMAND</p><button class="btn small">دخول القطاع ←</button></div>
-  <div class="card sector" onclick="choose('POLICE')"><div class="symbol">✦</div><h2>الشرطة</h2><p>POLICE DEPARTMENT</p><button class="btn small">دخول القطاع ←</button></div>
-  <div class="card sector" onclick="choose('CID')"><div class="symbol">⌖</div><h2>المباحث</h2><p>CRIMINAL INVESTIGATION</p><button class="btn small">دخول القطاع ←</button></div>
- </div>
-</section>
+  <div id="toast-container" class="toast-container"></div>
 
-<section id="loginScreen" class="hidden">
- <div class="hero"><div class="eyebrow">IDENTITY VERIFICATION</div><h1 id="loginTitle">تسجيل الدخول</h1><div class="sub">أدخل بياناتك للوصول إلى غرفة العمليات</div></div>
- <div class="card loginbox">
-  <div class="field"><label>الرقم الوظيفي</label><input id="loginId" placeholder="اتركه فارغاً إذا كنت المسؤول"></div>
-  <div class="field"><label>كلمة المرور</label><input id="loginPass" type="password" placeholder="••••••••"></div>
-  <button class="btn" onclick="login()">دخول النظام</button>
-  <button class="btn dark" onclick="back()">رجوع للقطاعات</button>
-  <p class="muted" style="font-size:11px;text-align:center">إنشاء حساب الموظف يتم عن طريق مسؤول القطاع.</p>
- </div>
-</section>
+  <!-- LOGIN -->
+  <main id="login-screen" class="login-screen">
+    <div class="login-panel">
+      <div class="brand-mark">
+        <div class="brand-emblem">S2</div>
+        <div>
+          <div class="brand-name">S2 COMMAND</div>
+          <div class="brand-subtitle">COMMAND & CONTROL SYSTEM</div>
+        </div>
+      </div>
 
-<section id="appScreen" class="hidden">
- <div class="layout">
-  <aside class="sidebar">
-   <div class="side-title">COMMAND MENU</div>
-   <div class="nav">
-    <button class="active" onclick="showPage('home',this)">⌂ الرئيسية</button>
-    <button onclick="showPage('staff',this)">♙ الموظفون</button>
-    <button onclick="showPage('radio',this)">◉ الراديو المشترك</button>
-    <button onclick="showPage('attendance',this)">◷ الحضور والانصراف</button>
-    <button onclick="showPage('profile',this)">◈ الملف الشخصي</button>
-    <button id="adminNav" onclick="showPage('admin',this)">⚙ إدارة القطاع</button>
-   </div>
-   <hr style="border-color:#252c36;margin:18px 0">
-   <div class="muted" style="font-size:11px">القطاع الحالي</div>
-   <strong id="sideSector" class="gold">SWAT</strong>
-   <div style="margin-top:18px"><button class="btn red small" style="width:100%" onclick="logout()">تسجيل الخروج</button></div>
-  </aside>
-  <div class="main">
-   <div class="pagehead"><h2 id="pageTitle">الرئيسية</h2><span class="pill">● النظام نشط</span></div>
-   <div id="pageContent"></div>
+      <div class="login-heading">
+        <span class="eyebrow">SECURE ACCESS PORTAL</span>
+        <h1>بوابة <span>القيادة والسيطرة</span></h1>
+        <p>يرجى اختيار القطاع وإدخال بيانات الدخول المعتمدة.</p>
+      </div>
+
+      <form id="login-form">
+        <label class="field-label">القطاع العسكري</label>
+        <div class="sector-grid">
+          <button type="button" class="sector-option selected" data-sector="SWAT">
+            <span class="sector-symbol">✦</span>
+            <strong>SWAT</strong>
+            <small>قوات التدخل السريع</small>
+          </button>
+          <button type="button" class="sector-option" data-sector="BORDER">
+            <span class="sector-symbol">⬡</span>
+            <strong>BORDER</strong>
+            <small>أمن الحدود</small>
+          </button>
+          <button type="button" class="sector-option" data-sector="POLICE">
+            <span class="sector-symbol">✧</span>
+            <strong>POLICE</strong>
+            <small>الشرطة</small>
+          </button>
+          <button type="button" class="sector-option" data-sector="CID">
+            <span class="sector-symbol">◈</span>
+            <strong>CID</strong>
+            <small>المباحث</small>
+          </button>
+        </div>
+
+        <label class="field-label" for="employee-number">الرقم الوظيفي</label>
+        <input id="employee-number" class="input-control" type="text" placeholder="اتركه فارغاً إذا كنت مسؤول القطاع" autocomplete="username">
+
+        <label class="field-label" for="login-password">كلمة المرور</label>
+        <div class="password-wrap">
+          <input id="login-password" class="input-control" type="password" placeholder="أدخل كلمة المرور" required autocomplete="current-password">
+          <button type="button" id="toggle-password" class="password-toggle">إظهار</button>
+        </div>
+
+        <button class="primary-button login-button" type="submit">
+          <span>دخول النظام</span>
+          <span>←</span>
+        </button>
+      </form>
+
+      <div class="login-security">
+        <span class="security-dot"></span>
+        اتصال محمي • S2 SECURE NETWORK
+      </div>
+    </div>
+    <div class="login-footer">S2 COMMAND © 2026 • جميع الحقوق محفوظة</div>
+  </main>
+
+  <!-- APPLICATION -->
+  <div id="app-screen" class="app-screen hidden">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-emblem small">S2</div>
+        <div>
+          <strong>S2 COMMAND</strong>
+          <small>OPERATIONS CENTER</small>
+        </div>
+      </div>
+
+      <div class="sidebar-sector">
+        <span class="security-dot"></span>
+        <span id="sidebar-sector-name">القطاع</span>
+      </div>
+
+      <div class="nav-caption">القائمة الرئيسية</div>
+      <nav class="side-nav">
+        <button class="nav-link active" data-page="dashboard"><span>▦</span> لوحة القيادة</button>
+        <button class="nav-link" data-page="personnel"><span>♙</span> إدارة الأفراد</button>
+        <button class="nav-link" data-page="online"><span>◉</span> المتواجدون الآن</button>
+        <button class="nav-link" data-page="attendance"><span>◷</span> الحضور والانصراف</button>
+        <button class="nav-link" data-page="radio"><span>⌁</span> مركز الراديو</button>
+        <button class="nav-link" data-page="protocols"><span>▤</span> البروتوكولات</button>
+        <button class="nav-link" data-page="notifications"><span>♢</span> الإشعارات</button>
+        <button class="nav-link" data-page="logs"><span>☷</span> سجل العمليات</button>
+        <button class="nav-link" data-page="profile"><span>⚙</span> الملف الشخصي</button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="connection-card">
+          <span class="security-dot"></span>
+          <div><strong>النظام متصل</strong><small>SECURE CONNECTION</small></div>
+        </div>
+        <button id="logout-button" class="logout-button">↪ تسجيل الخروج</button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button id="menu-toggle" class="menu-toggle">☰</button>
+        <div class="topbar-title">
+          <span class="eyebrow">S2 / OPERATIONS</span>
+          <h2 id="page-heading">لوحة القيادة</h2>
+        </div>
+        <div class="topbar-user">
+          <div class="user-avatar">S2</div>
+          <div class="user-details">
+            <strong id="top-user-name">المستخدم</strong>
+            <small id="top-user-role">موظف</small>
+          </div>
+          <span class="online-indicator"></span>
+        </div>
+      </header>
+
+      <div class="content-area">
+        <section id="page-dashboard" class="page-section active">
+          <div class="welcome-banner">
+            <div>
+              <span class="eyebrow">COMMAND OVERVIEW</span>
+              <h1>مرحباً بك في <span>S2 COMMAND</span></h1>
+              <p>مركز متابعة وإدارة العمليات والموارد البشرية.</p>
+            </div>
+            <div class="banner-emblem">S2</div>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card">
+              <span class="stat-icon">♙</span>
+              <span class="stat-label">إجمالي الأفراد</span>
+              <strong id="stat-total">0</strong>
+              <small>مسجلون في القطاع</small>
+            </article>
+            <article class="stat-card">
+              <span class="stat-icon">◉</span>
+              <span class="stat-label">الأفراد النشطون</span>
+              <strong id="stat-active">0</strong>
+              <small>حسابات معتمدة</small>
+            </article>
+            <article class="stat-card">
+              <span class="stat-icon">◷</span>
+              <span class="stat-label">حالات الحضور</span>
+              <strong id="stat-present">0</strong>
+              <small>حضور مفتوح حالياً</small>
+            </article>
+            <article class="stat-card">
+              <span class="stat-icon">⌁</span>
+              <span class="stat-label">المتواجدون الآن</span>
+              <strong id="stat-online">0</strong>
+              <small>متصلون بالنظام</small>
+            </article>
+          </div>
+
+          <div class="dashboard-grid">
+            <article class="panel">
+              <div class="panel-heading">
+                <div><span class="eyebrow">LIVE PERSONNEL</span><h3>آخر المتواجدين</h3></div>
+                <button class="text-button" data-goto="online">عرض الكل ←</button>
+              </div>
+              <div id="dashboard-online" class="mini-list"></div>
+            </article>
+            <article class="panel">
+              <div class="panel-heading">
+                <div><span class="eyebrow">SYSTEM UPDATES</span><h3>آخر الإشعارات</h3></div>
+                <button class="text-button" data-goto="notifications">عرض الكل ←</button>
+              </div>
+              <div id="dashboard-notifications" class="mini-list"></div>
+            </article>
+          </div>
+
+          <article class="panel">
+            <div class="panel-heading">
+              <div><span class="eyebrow">QUICK ACTIONS</span><h3>الإجراءات السريعة</h3></div>
+            </div>
+            <div class="quick-actions">
+              <button data-goto="attendance">◷ <span>الحضور والانصراف</span></button>
+              <button data-goto="radio">⌁ <span>مركز الراديو</span></button>
+              <button data-goto="personnel">♙ <span>إدارة الأفراد</span></button>
+              <button data-goto="profile">⚙ <span>الملف الشخصي</span></button>
+            </div>
+          </article>
+        </section>
+
+        <section id="page-personnel" class="page-section">
+          <div class="section-toolbar">
+            <div><span class="eyebrow">PERSONNEL MANAGEMENT</span><h2>إدارة الأفراد</h2><p>إنشاء الحسابات ومراجعة طلبات الانضمام.</p></div>
+            <button class="primary-button admin-only" id="add-employee-open">＋ إضافة فرد</button>
+          </div>
+          <div class="panel">
+            <div class="table-tools">
+              <input id="employee-search" class="input-control search-input" placeholder="ابحث بالاسم أو الرقم الوظيفي...">
+              <span id="employee-count" class="muted-text">0 أفراد</span>
+            </div>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>الاسم</th><th>الرقم الوظيفي</th><th>الرتبة</th><th>الوحدة</th><th>الحالة</th><th>الإجراءات</th></tr></thead>
+                <tbody id="employees-table"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section id="page-online" class="page-section">
+          <div class="section-toolbar"><div><span class="eyebrow">LIVE MONITORING</span><h2>المتواجدون الآن</h2><p>متابعة نشاط الأفراد المسجلين في النظام.</p></div></div>
+          <div id="online-grid" class="personnel-grid"></div>
+        </section>
+
+        <section id="page-attendance" class="page-section">
+          <div class="section-toolbar"><div><span class="eyebrow">ATTENDANCE CONTROL</span><h2>الحضور والانصراف</h2><p>تسجيل ومراجعة أوقات الدوام.</p></div></div>
+          <div class="attendance-actions employee-only">
+            <button class="primary-button" id="checkin-button">◷ تسجيل حضور</button>
+            <button class="secondary-button" id="checkout-button">↪ تسجيل انصراف</button>
+          </div>
+          <div class="panel">
+            <div class="panel-heading"><h3>سجل الحضور</h3></div>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>اسم الموظف</th><th>وقت الحضور</th><th>وقت الانصراف</th><th>الحالة</th></tr></thead>
+                <tbody id="attendance-table"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section id="page-radio" class="page-section">
+          <div class="section-toolbar">
+            <div><span class="eyebrow">RADIO COMMUNICATIONS</span><h2>مركز الراديو</h2><p>إدارة الموجات ومتابعة المشاركين من القطاعات المصرح لها.</p></div>
+            <button class="primary-button admin-only" id="add-wave-open">＋ إضافة موجة</button>
+          </div>
+          <div id="waves-grid" class="waves-grid"></div>
+          <article class="panel">
+            <div class="panel-heading"><h3>أعضاء الموجات</h3><span class="muted-text">التواجد المباشر</span></div>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>الاسم</th><th>القطاع</th><th>الموجة</th><th>وقت الدخول</th></tr></thead>
+                <tbody id="wave-members-table"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <section id="page-protocols" class="page-section">
+          <div class="section-toolbar">
+            <div><span class="eyebrow">OPERATIONAL DIRECTIVES</span><h2>البروتوكولات</h2><p>التعليمات والإجراءات التنظيمية المعتمدة.</p></div>
+            <button class="primary-button admin-only" id="add-protocol-open">＋ إضافة بروتوكول</button>
+          </div>
+          <div id="protocols-list" class="protocols-list"></div>
+        </section>
+
+        <section id="page-notifications" class="page-section">
+          <div class="section-toolbar">
+            <div><span class="eyebrow">SYSTEM NOTIFICATIONS</span><h2>الإشعارات</h2><p>التعاميم والتنبيهات الصادرة للنظام.</p></div>
+            <button class="primary-button admin-only" id="add-notification-open">＋ إرسال إشعار</button>
+          </div>
+          <div id="notifications-list" class="notifications-list"></div>
+        </section>
+
+        <section id="page-logs" class="page-section">
+          <div class="section-toolbar">
+            <div><span class="eyebrow">AUDIT TRAIL</span><h2>سجل العمليات</h2><p>سجل الأحداث والأنشطة المسجلة في القطاع.</p></div>
+            <a class="secondary-button admin-only" href="/api/export">تصدير البيانات ↓</a>
+          </div>
+          <div class="panel">
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>المستخدم</th><th>العملية</th><th>التفاصيل</th><th>التاريخ</th></tr></thead>
+                <tbody id="logs-table"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section id="page-profile" class="page-section">
+          <div class="section-toolbar"><div><span class="eyebrow">ACCOUNT SETTINGS</span><h2>الملف الشخصي</h2><p>عرض وتحديث بيانات حسابك.</p></div></div>
+          <div class="panel profile-panel">
+            <div class="profile-avatar">S2</div>
+            <form id="profile-form" class="form-grid">
+              <div><label class="field-label">الاسم</label><input class="input-control" id="profile-name" required></div>
+              <div><label class="field-label">الوحدة العسكرية</label><input class="input-control" id="profile-unit"></div>
+              <div><label class="field-label">الرقم الوظيفي</label><input class="input-control" id="profile-number" disabled></div>
+              <div><label class="field-label">القطاع</label><input class="input-control" id="profile-sector" disabled></div>
+              <div class="form-full"><button class="primary-button" type="submit">حفظ التغييرات</button></div>
+            </form>
+          </div>
+        </section>
+
+        <footer class="app-footer">S2 COMMAND • SECURE OPERATIONS MANAGEMENT</footer>
+      </div>
+    </main>
   </div>
- </div>
-</section>
-</main>
-<div id="toast" class="hidden toast"></div>
 
-<script>
-const SECTORS={
- SWAT:{name:"قوات SWAT",admin:"s0"},
- BORDER:{name:"أمن الحدود",admin:"شمر0"},
- POLICE:{name:"الشرطة",admin:"ش1"},
- CID:{name:"المباحث",admin:"m0"}
-};
-let sector="",user=null,isAdmin=false,currentPage="home";
-const KEY="MDT_S2_DATA";
-let db=JSON.parse(localStorage.getItem(KEY)||'{"staff":[],"waves":[]}');
-function save(){localStorage.setItem(KEY,JSON.stringify(db))}
-function toast(s){let t=document.getElementById("toast");t.textContent=s;t.classList.remove("hidden");setTimeout(()=>t.classList.add("hidden"),2500)}
-function choose(s){sector=s;document.getElementById("sectorScreen").classList.add("hidden");document.getElementById("loginScreen").classList.remove("hidden");document.getElementById("loginTitle").textContent="دخول "+SECTORS[s].name}
-function back(){document.getElementById("loginScreen").classList.add("hidden");document.getElementById("sectorScreen").classList.remove("hidden")}
-function login(){
- let id=document.getElementById("loginId").value.trim(),pass=document.getElementById("loginPass").value;
- if(!id&&pass===SECTORS[sector].admin){
-  isAdmin=true;user={id:"ADMIN",name:"مسؤول القطاع",unit:"القيادة",rank:"مسؤول"};enter();return;
- }
- let person=db.staff.find(x=>x.sector===sector&&x.id===id&&x.pass===pass&&x.approved);
- if(!person){toast("بيانات الدخول غير صحيحة أو الحساب غير معتمد");return}
- isAdmin=false;user=person;person.online=true;person.lastLogin=new Date().toLocaleString("ar-SA");save();enter();
-}
-function enter(){
- document.getElementById("loginScreen").classList.add("hidden");document.getElementById("appScreen").classList.remove("hidden");
- document.getElementById("sideSector").textContent=SECTORS[sector].name;
- document.getElementById("adminNav").classList.toggle("hidden",!isAdmin);
- showPage("home",document.querySelector(".nav button"));
-}
-function logout(){
- if(user&&!isAdmin){user.online=false;save()}
- user=null;isAdmin=false;document.getElementById("appScreen").classList.add("hidden");back();toast("تم تسجيل الخروج");
-}
-function showPage(p,btn){
- currentPage=p;document.querySelectorAll(".nav button").forEach(x=>x.classList.remove("active"));if(btn)btn.classList.add("active");
- const titles={home:"لوحة القيادة",staff:"إدارة الموظفين",radio:"الراديو المشترك",attendance:"الحضور والانصراف",profile:"الملف الشخصي",admin:"إدارة القطاع"};
- document.getElementById("pageTitle").textContent=titles[p];
- let c=document.getElementById("pageContent");
- if(p==="home")home(c);
- if(p==="staff")staff(c);
- if(p==="radio")radio(c);
- if(p==="attendance")attendance(c);
- if(p==="profile")profile(c);
- if(p==="admin")admin(c);
-}
-function home(c){
- let online=db.staff.filter(x=>x.online).length,total=db.staff.filter(x=>x.sector===sector).length;
- c.innerHTML=`<div class="stats">
- <div class="stat"><small>موظفو القطاع</small><strong>${total}</strong></div>
- <div class="stat"><small>المتواجدون الآن</small><strong>${db.staff.filter(x=>x.online&&x.sector===sector).length}</strong></div>
- <div class="stat"><small>الموجات المضافة</small><strong>${db.waves.length}</strong></div>
- <div class="stat"><small>حالة النظام</small><strong style="font-size:17px">ACTIVE</strong></div></div>
- <div class="card"><h3 class="gold">مرحباً ${user.name}</h3><p class="muted">أهلاً بك في مركز قيادة ${SECTORS[sector].name}.</p><p>حالة حسابك: <span class="pill">${isAdmin?"مسؤول القطاع":"موظف مسجل"}</span></p></div>
- <div class="card" style="margin-top:15px"><h3>المتواجدون في القطاع</h3>${db.staff.filter(x=>x.sector===sector&&x.online).map(x=>`<p>🟢 ${esc(x.name)} — ${esc(x.unit)}</p>`).join("")||'<p class="muted">لا يوجد موظفون متصلون حالياً.</p>'}</div>`;
-}
-function staff(c){
- let list=db.staff.filter(x=>x.sector===sector);
- c.innerHTML=`<div class="card"><h3>قائمة موظفي القطاع</h3><div class="tablewrap"><table><thead><tr><th>الاسم</th><th>الرقم الوظيفي</th><th>الرتبة</th><th>الوحدة</th><th>الحالة</th></tr></thead><tbody>
- ${list.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.id)}</td><td>${esc(x.rank)}</td><td>${esc(x.unit)}</td><td><span class="pill ${x.online?"":"off"}">${x.online?"متصل":"غير متصل"}</span></td></tr>`).join("")||'<tr><td colspan="5">لا يوجد موظفون مسجلون.</td></tr>'}
- </tbody></table></div></div>`;
-}
-function radio(c){
- c.innerHTML=`<div class="notice">📡 نظام الموجات: أضف الموجات وحدد روابطها. هذه النسخة تحفظ البيانات على هذا المتصفح فقط، وليست راديو مشتركاً بين الأجهزة بعد.</div>
- ${isAdmin?`<div class="card"><h3>إضافة موجة جديدة</h3><div class="field"><label>اسم الموجة</label><input id="waveName" placeholder="مثال: موجة رقم 1"></div><div class="field"><label>رابط الموجة</label><input id="waveUrl" placeholder="https://..."></div><button class="btn" onclick="addWave()">+ إضافة الموجة</button></div>`:""}
- <div class="card" style="margin-top:15px"><h3>الموجات المتاحة</h3>
- ${db.waves.map((w,i)=>`<div class="radio-row"><div><h3>${esc(w.name)}</h3><p>موجة ${i+1}</p></div><div class="actions"><button class="btn small" onclick="joinWave(${i})">دخول الموجة</button>${isAdmin?`<button class="btn red small" onclick="deleteWave(${i})">حذف</button>`:""}</div></div>`).join("")||'<p class="muted">لم تتم إضافة موجات بعد.</p>'}</div>`;
-}
-function addWave(){
- let name=document.getElementById("waveName").value.trim(),url=document.getElementById("waveUrl").value.trim();
- if(!name||!/^https?:\/\//i.test(url)){toast("أدخل اسم الموجة ورابطاً صحيحاً يبدأ بـ https://");return}
- db.waves.push({name,url});save();radio(document.getElementById("pageContent"));toast("تمت إضافة الموجة");
-}
-function joinWave(i){window.open(db.waves[i].url,"_blank","noopener");toast("تم فتح رابط الموجة")}
-function deleteWave(i){if(confirm("حذف هذه الموجة؟")){db.waves.splice(i,1);save();radio(document.getElementById("pageContent"))}}
-function attendance(c){
- c.innerHTML=`<div class="card"><h3>تسجيل الحضور والانصراف</h3><p class="muted">الموظف: ${esc(user.name)}</p><div class="actions"><button class="btn green" onclick="checkIn()">تسجيل حضور</button><button class="btn red" onclick="checkOut()">تسجيل انصراف</button></div><p class="muted" style="margin-top:15px">تسجيل الوقت في سجل هذا المتصفح.</p></div>
- <div class="card" style="margin-top:15px"><h3>سجل حضورك</h3>${(user.attendance||[]).slice().reverse().map(a=>`<p>${a.type==="in"?"🟢 حضور":"🔴 انصراف"} — ${esc(a.time)}</p>`).join("")||"لا توجد سجلات بعد."}</div>`;
-}
-function checkIn(){if(!user.attendance)user.attendance=[];user.attendance.push({type:"in",time:new Date().toLocaleString("ar-SA")});save();attendance(document.getElementById("pageContent"));toast("تم تسجيل حضورك")}
-function checkOut(){if(!user.attendance)user.attendance=[];user.attendance.push({type:"out",time:new Date().toLocaleString("ar-SA")});if(!isAdmin){user.online=false;save()}attendance(document.getElementById("pageContent"));toast("تم تسجيل الانصراف")}
-function profile(c){
- c.innerHTML=`<div class="card"><div class="profile"><div class="avatar">✦</div><div><h3>${esc(user.name)}</h3><span class="muted">${isAdmin?"مسؤول القطاع":"الرقم الوظيفي: "+esc(user.id)}</span></div></div>
- <div class="field"><label>الاسم</label><input id="editName" value="${attr(user.name)}"></div>
- ${!isAdmin?`<div class="field"><label>الوحدة</label><input id="editUnit" value="${attr(user.unit)}"></div>`:""}
- <button class="btn" onclick="saveProfile()">حفظ التعديلات</button></div>`;
-}
-function saveProfile(){
- let n=document.getElementById("editName").value.trim();if(!n){toast("اكتب الاسم");return}
- user.name=n;if(!isAdmin)user.unit=document.getElementById("editUnit").value.trim();save();profile(document.getElementById("pageContent"));toast("تم تحديث الملف الشخصي");
-}
-function admin(c){
- if(!isAdmin)return;
- c.innerHTML=`<div class="card"><h3>إنشاء حساب موظف</h3>
- <div class="field"><label>الاسم</label><input id="newName" placeholder="اسم الموظف"></div>
- <div class="field"><label>الرقم الوظيفي</label><input id="newId" placeholder="الرقم الوظيفي"></div>
- <div class="field"><label>كلمة المرور</label><input id="newPass" placeholder="كلمة مرور الحساب"></div>
- <div class="field"><label>الرتبة</label><input id="newRank" placeholder="رتبة الموظف"></div>
- <div class="field"><label>الوحدة</label><input id="newUnit" placeholder="اسم الوحدة"></div>
- <button class="btn" onclick="createEmployee()">+ إنشاء الحساب</button></div>
- <div class="card" style="margin-top:15px"><h3>طلبات الموظفين وإدارة الحسابات</h3>
- ${db.staff.filter(x=>x.sector===sector).map((x)=>`<div class="radio-row"><div><b>${esc(x.name)}</b><p>${esc(x.id)} — ${esc(x.unit)} — ${x.approved?"معتمد":"بانتظار الاعتماد"}</p></div><div class="actions">${!x.approved?`<button class="btn green small" onclick="approve('${x.id}')">اعتماد</button>`:""}<button class="btn dark small" onclick="editEmployee('${x.id}')">تعديل</button><button class="btn red small" onclick="removeEmployee('${x.id}')">حذف</button></div></div>`).join("")||'<p class="muted">لا توجد حسابات.</p>'}</div>`;
-}
-function createEmployee(){
- let name=document.getElementById("newName").value.trim(),id=document.getElementById("newId").value.trim(),pass=document.getElementById("newPass").value,rank=document.getElementById("newRank").value.trim(),unit=document.getElementById("newUnit").value.trim();
- if(!name||!id||!pass){toast("أكمل الاسم والرقم وكلمة المرور");return}
- if(db.staff.some(x=>x.id===id&&x.sector===sector)){toast("الرقم الوظيفي مستخدم");return}
- db.staff.push({name,id,pass,rank,unit,sector,approved:false,online:false,attendance:[]});save();admin(document.getElementById("pageContent"));toast("تم إنشاء الحساب، اعتمده لتفعيل الدخول");
-}
-function approve(id){let x=db.staff.find(x=>x.id===id&&x.sector===sector);if(x)x.approved=true;save();admin(document.getElementById("pageContent"));toast("تم اعتماد الموظف")}
-function removeEmployee(id){if(confirm("هل تريد حذف الموظف؟")){db.staff=db.staff.filter(x=>!(x.id===id&&x.sector===sector));save();admin(document.getElementById("pageContent"));toast("تم حذف الحساب")}}
-function editEmployee(id){
- let x=db.staff.find(x=>x.id===id&&x.sector===sector);if(!x)return;
- let name=prompt("اسم الموظف",x.name);if(name===null)return;
- let unit=prompt("الوحدة",x.unit);if(unit===null)return;
- let rank=prompt("الرتبة",x.rank);if(rank===null)return;
- x.name=name;x.unit=unit;x.rank=rank;save();admin(document.getElementById("pageContent"));toast("تم تعديل بيانات الموظف");
-}
-function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function attr(s){return esc(s).replace(/"/g,"&quot;")}
-</script>
+  <!-- MODALS -->
+  <div id="modal-overlay" class="modal-overlay hidden">
+    <div class="modal-box">
+      <div class="modal-heading"><h3 id="modal-title">إضافة</h3><button id="modal-close" class="modal-close">×</button></div>
+      <form id="modal-form"><div id="modal-fields" class="modal-fields"></div><div class="modal-actions"><button type="button" class="secondary-button" id="modal-cancel">إلغاء</button><button class="primary-button" type="submit">حفظ</button></div></form>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js"></script>
 </body>
 </html>
